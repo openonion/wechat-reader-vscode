@@ -1,0 +1,92 @@
+{
+  "name": "wechat-reader",
+  "displayName": "WeChat Reader",
+  "publisher": "openonion",
+  "version": "0.1.0",
+  "description": "Read your own WeChat for Mac history with co wechat. macOS only, local only, read-only.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/openonion/wechat-reader-vscode.git"
+  },
+  "keywords": [
+    "wechat",
+    "chat history",
+    "claude code",
+    "codex",
+    "connectonion"
+  ],
+  "categories": [
+    "Other"
+  ],
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "wechatReader.doctor",
+        "title": "Doctor",
+        "category": "WeChat Reader"
+      },
+      {
+        "command": "wechatReader.captureKeys",
+        "title": "Capture keys",
+        "category": "WeChat Reader"
+      },
+      {
+        "command": "wechatReader.list",
+        "title": "List recent chats",
+        "category": "WeChat Reader"
+      },
+      {
+        "command": "wechatReader.read",
+        "title": "Read chat",
+        "category": "WeChat Reader"
+      },
+      {
+        "command": "wechatReader.search",
+        "title": "Search",
+        "category": "WeChat Reader"
+      },
+      {
+        "command": "wechatReader.contacts",
+        "title": "Contacts",
+        "category": "WeChat Reader"
+      },
+      {
+        "command": "wechatReader.export",
+        "title": "Export",
+        "category": "WeChat Reader"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --platform=node --target=node18 --external:vscode --outfile=dist/extension.js",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "vscode:prepublish": "npm run build",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "ovsx": "^1.5.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}
